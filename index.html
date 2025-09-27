@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Redes Car Rental - Premium Car Rental Services in Bengaluru. Rent luxury cars, get chauffeur services, airport transfers and corporate rentals." />
+  <title>Redes Car Rental — Bengaluru | Premium Car Rentals</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Swiper for carousels -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper@9/swiper-bundle.min.css" />
+  <script src="https://unpkg.com/swiper@9/swiper-bundle.min.js"></script>
+
+  <!-- AlpineJS for simple interactivity (menu, accordions) -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* Custom styles to complement Tailwind */
+    :root {
+      --brand-yellow: #f5a623;
+      --brand-dark: #111827;
+      --muted: #6b7280;
+    }
+
+    /* Ensure hero background covers well on older browsers */
+    .hero-bg {
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    /* Decorative rounded indicator used under hero heading */
+    .accent-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--brand-yellow);
+      border-radius: 9999px;
+      display: inline-block;
+    }
+
+    /* subtle glass effect for CTA */
+    .glass {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* make sure google map iframe is responsive */
+    .map-responsive {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+    }
+    .map-responsive iframe {
+      position: absolute;
+      top:0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border:0;
+    }
+
+    /* subtle focus outlines for accessibility */
+    a:focus, button:focus, input:focus, textarea:focus {
+      outline: 3px solid rgba(245,166,35,0.18);
+      outline-offset: 2px;
+    }
+
+    /* small helper for rounded large cards like reference */
+    .rounded-card {
+      border-radius: 1.25rem;
+    }
+
+    /* tiny decorative curve for services list */
+    .curvy {
+      border-bottom-left-radius: 40px;
+    }
+
+    /* ensure large hero headline tracks nicely */
+    .hero-title {
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+    }
+
+    /* ensure long document is scrollable without horizontal overflow */
+    html, body {
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar thin */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(107,114,128,0.3);
+      border-radius: 9999px;
+    }
+
+    /* make footer links readable */
+    footer a {
+      transition: color .18s ease;
+    }
+
+    /* make pricing bestseller badge */
+    .bestseller {
+      background: linear-gradient(90deg, rgba(245,166,35,1), rgba(255,205,121,1));
+      color: #1f2937;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    /* ensure blog image fixed aspect */
+    .blog-thumb {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+      border-radius: .75rem;
+    }
+
+    /* large hero overlay gradient */
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(17,24,39,0.35), rgba(17,24,39,0.6));
+    }
+
+    /* add a subtle rotate for decorative icon */
+    .rot-3 {
+      transform: rotate(3deg);
+    }
+  </style>
+</head>
+<body class="antialiased text-gray-800 bg-white">
+
+  <!-- =========================
+       Topbar + Header (sticky)
+       ========================= -->
+  <header class="fixed inset-x-0 top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+          <a href="index.html" class="flex items-center gap-3" aria-label="Redes Car Rental Home">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 to-yellow-300 flex items-center justify-center shadow">
+              <span class="text-white font-extrabold tracking-tight">R</span>
+            </div>
+            <div class="hidden sm:block">
+              <div class="text-lg font-bold text-gray-900">Redes Car Rental</div>
+              <div class="text-xs text-gray-500">Bengaluru • Premium Rentals</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-6" role="navigation" aria-label="Primary Navigation">
+          <a href="index.html" class="text-sm font-medium hover:text-yellow-500 transition">Home</a>
+          <a href="about.html" class="text-sm font-medium hover:text-yellow-500 transition">About</a>
+          <a href="fleet.html" class="text-sm font-medium hover:text-yellow-500 transition">Cars</a>
+          <a href="pricing.html" class="text-sm font-medium hover:text-yellow-500 transition">Pricing</a>
+          <a href="blog.html" class="text-sm font-medium hover:text-yellow-500 transition">Blog</a>
+          <a href="contact.html" class="text-sm font-medium hover:text-yellow-500 transition">Contact</a>
+        </nav>
+
+        <!-- Right utilities -->
+        <div class="flex items-center gap-4">
+          <div class="hidden md:flex items-center gap-3 border-l pl-4">
+            <div class="text-sm text-gray-600">Need help?</div>
+            <div class="text-sm font-bold">+91 96766 59153</div>
+          </div>
+
+          <!-- CTA -->
+          <div class="hidden md:block">
+            <a href="contact.html" class="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg font-semibold shadow">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" />
+              </svg>
+              Book Now
+            </a>
+          </div>
+
+          <!-- Mobile menu toggle -->
+          <div x-data="{ open: false }" class="md:hidden">
+            <button @click="open = !open" aria-expanded="false" aria-controls="mobile-menu" class="p-2 inline-flex items-center justify-center text-gray-700 hover:text-yellow-500 focus:outline-none" :aria-expanded="open">
+              <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+              <svg x-show="open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+
+            <!-- Mobile menu panel -->
+            <div x-show="open" x-transition class="absolute right-4 top-20 w-64 bg-white rounded-lg shadow-lg p-4 ring-1 ring-black/5" id="mobile-menu" @click.away="open=false" style="display:none;">
+              <nav class="flex flex-col space-y-3" aria-label="Mobile Navigation">
+                <a href="index.html" class="px-3 py-2 rounded hover:bg-gray-50">Home</a>
+                <a href="about.html" class="px-3 py-2 rounded hover:bg-gray-50">About</a>
+                <a href="fleet.html" class="px-3 py-2 rounded hover:bg-gray-50">Cars</a>
+                <a href="pricing.html" class="px-3 py-2 rounded hover:bg-gray-50">Pricing</a>
+                <a href="blog.html" class="px-3 py-2 rounded hover:bg-gray-50">Blog</a>
+                <a href="contact.html" class="px-3 py-2 rounded hover:bg-gray-50">Contact</a>
+              </nav>
+              <div class="mt-4 pt-4 border-t">
+                <div class="text-sm font-semibold mb-2">Follow us</div>
+                <div class="flex gap-3">
+                  <a href="#" class="text-gray-600 hover:text-yellow-500"><i class="fa-brands fa-facebook-f"></i></a>
+                  <a href="#" class="text-gray-600 hover:text-yellow-500"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#" class="text-gray-600 hover:text-yellow-500"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- spacer for sticky header -->
+  <div class="h-20" aria-hidden="true"></div>
+
+  <!-- =========================
+       HERO SECTION (full-screen like reference)
+       ========================= -->
+  <section id="home" class="relative hero-bg hero-overlay" style="background-image: url('https://images.pexels.com/photos/1043475/pexels-photo-1043475.jpeg');">
+    <div class="absolute inset-0 bg-black/35"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid md:grid-cols-12 gap-6 items-center py-28">
+        <div class="md:col-span-7 text-white">
+          <div class="mb-4 flex items-center gap-3">
+            <span class="accent-dot"></span>
+            <span class="text-sm uppercase tracking-wide">Premium • Reliable • Local</span>
+          </div>
+          <h1 class="hero-title text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight drop-shadow-lg" data-aos="fade-up" data-aos-delay="120">
+            Drive the car you deserve — Luxury rentals in Bengaluru
+          </h1>
+          <p class="mt-6 text-lg md:text-xl text-gray-100 max-w-2xl" data-aos="fade-up" data-aos-delay="240">
+            Short-term & long-term rentals • Chauffeur-driven options • Airport transfer & corporate solutions — hassle-free bookings and 24/7 support.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3 items-center" data-aos="fade-up" data-aos-delay="360">
+            <a href="#fleet" class="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-3 rounded-lg font-semibold shadow-lg transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h4l3 8 4-16 3 8h4" />
+              </svg>
+              Reserve Now
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 text-white/90 border border-white/20 px-4 py-3 rounded-lg glass hover:bg-white/10 transition">
+              Contact Us
+            </a>
+          </div>
+
+          <!-- small features -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-gray-200" data-aos="fade-up" data-aos-delay="480">
+            <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.357 4.176a1 1 0 00.95.69h4.38c.97 0 1.371 1.24.588 1.81l-3.54 2.574a1 1 0 00-.364 1.118l1.357 4.176c.3.921-.755 1.688-1.539 1.118l-3.54-2.574a1 1 0 00-1.176 0l-3.54 2.574c-.784.57-1.839-.197-1.539-1.118l1.357-4.176a1 1 0 00-.364-1.118L2.723 9.603c-.783-.57-.382-1.81.588-1.81h4.38a1 1 0 00.95-.69L9.05 2.927z" />
+              </svg>
+              <div>
+                <div class="font-semibold">Top-rated Fleet</div>
+                <div class="text-xs text-gray-300">Luxury & Economy cars</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5 3a1 1 0 00-1 1v2.5a.5.5 0 01-.5.5H3a1 1 0 000 2h.5a.5.5 0 01.5.5V13a1 1 0 001 1h8a1 1 0 001-1v-3.5a.5.5 0 01.5-.5H17a1 1 0 100-2h-.5a.5.5 0 01-.5-.5V4a1 1 0 00-1-1H5z" clip-rule="evenodd" />
+              </svg>
+              <div>
+                <div class="font-semibold">24/7 Support</div>
+                <div class="text-xs text-gray-300">Assistance anytime</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M3 3a1 1 0 011-1h3.268A2 2 0 019.09 2.586L10 4l.91-1.414A2 2 0 0112.732 2H16a1 1 0 011 1v2H3V3z" />
+                <path d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
+              </svg>
+              <div>
+                <div class="font-semibold">Easy Booking</div>
+                <div class="text-xs text-gray-300">Online & phone reservations</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual side: car with circular badge -->
+        <div class="md:col-span-5 mt-12 md:mt-0">
+          <div class="relative rounded-xl overflow-hidden shadow-2xl" data-aos="zoom-in" data-aos-delay="300" aria-hidden="true">
+            <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="Luxury SUV - Redes Car Rental" class="w-full h-[420px] object-cover" />
+            <!-- Price badge -->
+            <div class="absolute left-6 bottom-6 bg-white rounded-full w-28 h-28 flex items-center justify-center shadow-lg">
+              <div class="text-center">
+                <div class="text-sm text-gray-500">From</div>
+                <div class="text-lg font-bold">₹600 / day</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- small carousel dots mimic -->
+          <div class="mt-4 flex gap-3 items-center">
+            <div class="w-4 h-4 rounded-full bg-yellow-500"></div>
+            <div class="w-4 h-4 rounded-full bg-white/60 border"></div>
+            <div class="w-4 h-4 rounded-full bg-white/60 border"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       SERVICES - feature cards (reference style)
+       ========================= -->
+  <section id="services" class="py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl md:text-4xl font-bold" data-aos="fade-up">Our Services</h2>
+        <p class="text-gray-600 mt-3 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="80">
+          Comprehensive car rental services tailored to your needs — corporate, airport transfers, weddings, special events and chauffeur services.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <article class="bg-white rounded-card shadow-sm overflow-hidden transform hover:-translate-y-2 transition" data-aos="fade-up">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="Corporate Car Rental" class="w-full h-56 object-cover" />
+            <div class="absolute left-6 bottom-6 bg-white rounded-full w-14 h-14 flex items-center justify-center shadow">
+              <div class="text-sm font-bold text-yellow-500">01</div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold">Corporate Car Rental</h3>
+            <p class="mt-2 text-gray-600">Professional-grade vehicles and flexible plans for business travel, corporate accounts and long-term contracts.</p>
+            <ul class="mt-4 text-sm text-gray-600 space-y-2">
+              <li>• Account management & billing</li>
+              <li>• Airport pickups & hourly hires</li>
+              <li>• Chauffeur options available</li>
+            </ul>
+            <div class="mt-6 flex items-center justify-between">
+              <a href="#contact" class="text-yellow-500 font-semibold hover:underline">Learn more →</a>
+              <a href="#fleet" class="bg-yellow-500 text-white px-4 py-2 rounded-lg shadow hover:bg-yellow-600">Rent Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-white rounded-card shadow-sm overflow-hidden transform hover:-translate-y-2 transition" data-aos="fade-up" data-aos-delay="80">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Chauffeur Driven Car" class="w-full h-56 object-cover" />
+            <div class="absolute left-6 bottom-6 bg-white rounded-full w-14 h-14 flex items-center justify-center shadow">
+              <div class="text-sm font-bold text-yellow-500">02</div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold">Car Rental With Driver</h3>
+            <p class="mt-2 text-gray-600">Experienced, background-checked drivers for a safe and comfortable ride. Short trips or long tours — we handle it.</p>
+            <ul class="mt-4 text-sm text-gray-600 space-y-2">
+              <li>• Professional chauffeurs</li>
+              <li>• Daily and hourly rates</li>
+              <li>• Corporate billing options</li>
+            </ul>
+            <div class="mt-6 flex items-center justify-between">
+              <a href="#contact" class="text-yellow-500 font-semibold hover:underline">Speak With Us →</a>
+              <a href="#contact" class="bg-yellow-500 text-white px-4 py-2 rounded-lg shadow hover:bg-yellow-600">Book Driver</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-white rounded-card shadow-sm overflow-hidden transform hover:-translate-y-2 transition" data-aos="fade-up" data-aos-delay="160">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" alt="Airport Transfer" class="w-full h-56 object-cover" />
+            <div class="absolute left-6 bottom-6 bg-white rounded-full w-14 h-14 flex items-center justify-center shadow">
+              <div class="text-sm font-bold text-yellow-500">03</div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold">Airport Transfer</h3>
+            <p class="mt-2 text-gray-600">Timely pickups & drop-offs with flight monitoring. Comfortable rides for individuals and groups.</p>
+            <ul class="mt-4 text-sm text-gray-600 space-y-2">
+              <li>• Meet & greet service</li>
+              <li>• Flight monitoring included</li>
+              <li>• Large vehicle options</li>
+            </ul>
+            <div class="mt-6 flex items-center justify-between">
+              <a href="#contact" class="text-yellow-500 font-semibold hover:underline">Reserve Transfer →</a>
+              <a href="#contact" class="bg-yellow-500 text-white px-4 py-2 rounded-lg shadow hover:bg-yellow-600">Book Pickup</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================
+       FLEET / CARS GRID (with filters)
+       ========================= -->
+  <section id="fleet" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+        <div>
+          <h2 class="text-3xl font-bold" data-aos="fade-up">Our Fleet</h2>
+          <p class="text-gray-600 mt-2" data-aos="fade-up" data-aos-delay="80">Choose from a wide range of well-maintained cars — from compact city cars to luxury sedans and SUVs.</p>
+        </div>
+
+        <!-- filter tabs -->
+        <div class="mt-4 md:mt-0" data-aos="fade-up" data-aos-delay="160">
+          <div class="inline-flex bg-white rounded-lg shadow p-1">
+            <button class="px-4 py-2 text-sm font-medium rounded-lg bg-yellow-500 text-white">All</button>
+            <button class="px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50">Economy</button>
+            <button class="px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50">Premium</button>
+            <button class="px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50">SUV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Car card -->
+        <div class="bg-white rounded-card overflow-hidden shadow hover:shadow-lg transition" data-aos="fade-up">
+          <img src="https://images.pexels.com/photos/100582/pexels-photo-100582.jpeg" alt="Audi R8" class="w-full h-56 object-cover" />
+          <div class="p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg">Audi R8</h3>
+              <div class="text-yellow-500 font-bold">₹12,000/day</div>
+            </div>
+            <p class="text-gray-600 mt-2 text-sm">Sports coupe — perfect for special occasions and luxury drives.</p>
+            <div class="mt-4 flex items-center gap-3">
+              <a href="#contact" class="text-yellow-500 font-medium hover:underline">Book now</a>
+              <a href="#portfolio" class="ml-auto text-sm text-gray-500 hover:underline">View details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car card -->
+        <div class="bg-white rounded-card overflow-hidden shadow hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="80">
+          <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="Mercedes S-Class" class="w-full h-56 object-cover" />
+          <div class="p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg">Mercedes S-Class</h3>
+              <div class="text-yellow-500 font-bold">₹10,500/day</div>
+            </div>
+            <p class="text-gray-600 mt-2 text-sm">Executive sedan with premium comfort and chauffeur options.</p>
+            <div class="mt-4 flex items-center gap-3">
+              <a href="#contact" class="text-yellow-500 font-medium hover:underline">Book now</a>
+              <a href="#portfolio" class="ml-auto text-sm text-gray-500 hover:underline">View details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car card -->
+        <div class="bg-white rounded-card overflow-hidden shadow hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="160">
+          <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" alt="Bentley Bentayga" class="w-full h-56 object-cover" />
+          <div class="p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg">Bentley Bentayga</h3>
+              <div class="text-yellow-500 font-bold">₹18,000/day</div>
+            </div>
+            <p class="text-gray-600 mt-2 text-sm">Ultra-luxury SUV for unmatched presence and comfort.</p>
+            <div class="mt-4 flex items-center gap-3">
+              <a href="#contact" class="text-yellow-500 font-medium hover:underline">Book now</a>
+              <a href="#portfolio" class="ml-auto text-sm text-gray-500 hover:underline">View details</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- small CTA -->
+      <div class="mt-8 text-center">
+        <a href="#fleet" class="inline-block bg-white border border-gray-200 px-6 py-3 rounded-lg shadow hover:shadow-lg">Explore all cars</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       GALLERY / PORTFOLIO with lightbox (simple)
+       ========================= -->
+  <section id="portfolio" class="py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold" data-aos="fade-up">Gallery</h2>
+        <p class="text-gray-600 mt-2" data-aos="fade-up" data-aos-delay="80">A glimpse of our cars, events and client experiences.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Gallery item -->
+        <div class="rounded-card overflow-hidden shadow" data-aos="zoom-in" data-aos-delay="120">
+          <a href="https://images.pexels.com/photos/1039973/pexels-photo-1039973.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full image">
+            <img src="https://images.pexels.com/photos/1039973/pexels-photo-1039973.jpeg" alt="Redes Gallery 1" class="w-full h-64 object-cover" />
+          </a>
+          <div class="p-4">
+            <h4 class="font-semibold">Evening Drive — City Lights</h4>
+            <p class="mt-2 text-sm text-gray-600">Clients enjoying night drives in our premium sedans.</p>
+          </div>
+        </div>
+
+        <!-- Gallery item -->
+        <div class="rounded-card overflow-hidden shadow" data-aos="zoom-in" data-aos-delay="200">
+          <a href="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full image">
+            <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" alt="Redes Gallery 2" class="w-full h-64 object-cover" />
+          </a>
+          <div class="p-4">
+            <h4 class="font-semibold">Desert Photoshoot</h4>
+            <p class="mt-2 text-sm text-gray-600">Photoshoots and event support with luxury SUVs.</p>
+          </div>
+        </div>
+
+        <!-- Gallery item -->
+        <div class="rounded-card overflow-hidden shadow" data-aos="zoom-in" data-aos-delay="280">
+          <a href="https://images.pexels.com/photos/237019/pexels-photo-237019.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full image">
+            <img src="https://images.pexels.com/photos/237019/pexels-photo-237019.jpeg" alt="Redes Gallery 3" class="w-full h-64 object-cover" />
+          </a>
+          <div class="p-4">
+            <h4 class="font-semibold">Airport Luxury Transfer</h4>
+            <p class="mt-2 text-sm text-gray-600">Timely pickups with premium vehicles.</p>
+          </div>
+        </div>
+
+        <!-- additional thumbnails to match reference grid density -->
+        <div class="rounded-card overflow-hidden shadow" data-aos="zoom-in" data-aos-delay="340">
+          <a href="https://images.pexels.com/photos/373715/pexels-photo-373715.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full image">
+            <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" alt="Redes Gallery 4" class="w-full h-64 object-cover" />
+          </a>
+          <div class="p-4">
+            <h4 class="font-semibold">Airport Lounge Transfers</h4>
+            <p class="mt-2 text-sm text-gray-600">Comfortable rides to and from the airport.</p>
+          </div>
+        </div>
+
+        <div class="rounded-card overflow-hidden shadow" data-aos="zoom-in" data-aos-delay="420">
+          <a href="https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full image">
+            <img src="https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg" alt="Redes Gallery 5" class="w-full h-64 object-cover" />
+          </a>
+          <div class="p-4">
+            <h4 class="font-semibold">Corporate Event Fleet</h4>
+            <p class="mt-2 text-sm text-gray-600">Event support and transportation solutions.</p>
+          </div>
+        </div>
+
+        <div class="rounded-card overflow-hidden shadow" data-aos="zoom-in" data-aos-delay="500">
+          <a href="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open full image">
+            <img src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg" alt="Redes Gallery 6" class="w-full h-64 object-cover" />
+          </a>
+          <div class="p-4">
+            <h4 class="font-semibold">Weddings & Special Days</h4>
+            <p class="mt-2 text-sm text-gray-600">Special event vehicles with premium decorations.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       TESTIMONIALS — Swiper Carousel
+       ========================= -->
+  <section id="testimonials" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-3xl font-bold" data-aos="fade-up">Testimonials</h2>
+      <p class="text-gray-600 mt-2" data-aos="fade-up" data-aos-delay="80">Hear from customers who experienced Redes Car Rental.</p>
+
+      <!-- Swiper -->
+      <div class="mt-10 relative">
+        <div class="swiper mySwiperTestimonial">
+          <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide p-6 rounded-card bg-white shadow" data-aos="fade-up" data-aos-delay="120">
+              <div class="flex items-start gap-4">
+                <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg" alt="Client Rahul" class="w-16 h-16 rounded-full object-cover" />
+                <div class="text-left">
+                  <div class="text-lg font-semibold">Rahul M.</div>
+                  <div class="text-sm text-gray-500">Bengaluru</div>
+                </div>
+              </div>
+              <p class="mt-4 text-gray-600">"Excellent service and immaculate cars. The driver was professional and the booking process was straightforward. Highly recommend!"</p>
+              <div class="mt-4 flex items-center gap-1">
+                <span class="text-yellow-400">★★★★★</span>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide p-6 rounded-card bg-white shadow" data-aos="fade-up" data-aos-delay="200">
+              <div class="flex items-start gap-4">
+                <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg" alt="Client Priya" class="w-16 h-16 rounded-full object-cover" />
+                <div class="text-left">
+                  <div class="text-lg font-semibold">Priya S.</div>
+                  <div class="text-sm text-gray-500">Bengaluru</div>
+                </div>
+              </div>
+              <p class="mt-4 text-gray-600">"Booked an airport transfer — on-time pickup and courteous driver. The price was fair for the service." </p>
+              <div class="mt-4 flex items-center gap-1">
+                <span class="text-yellow-400">★★★★★</span>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="swiper-slide p-6 rounded-card bg-white shadow" data-aos="fade-up" data-aos-delay="280">
+              <div class="flex items-start gap-4">
+                <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg" alt="Client Arjun" class="w-16 h-16 rounded-full object-cover" />
+                <div class="text-left">
+                  <div class="text-lg font-semibold">Arjun K.</div>
+                  <div class="text-sm text-gray-500">Bengaluru</div>
+                </div>
+              </div>
+              <p class="mt-4 text-gray-600">"Rented a Bentley for my wedding. The vehicle and presentation were flawless. Thank you Redes!"</p>
+              <div class="mt-4 flex items-center gap-1">
+                <span class="text-yellow-400">★★★★★</span>
+              </div>
+            </div>
+
+            <!-- Slide 4 (optional) -->
+            <div class="swiper-slide p-6 rounded-card bg-white shadow" data-aos="fade-up" data-aos-delay="360">
+              <div class="flex items-start gap-4">
+                <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg" alt="Client Sunita" class="w-16 h-16 rounded-full object-cover" />
+                <div class="text-left">
+                  <div class="text-lg font-semibold">Sunita R.</div>
+                  <div class="text-sm text-gray-500">Bengaluru</div>
+                </div>
+              </div>
+              <p class="mt-4 text-gray-600">"Very easy to coordinate corporate rentals with Redes. They managed multiple pickups for our team seamlessly."</p>
+              <div class="mt-4 flex items-center gap-1">
+                <span class="text-yellow-400">★★★★★</span>
+              </div>
+            </div>
+
+          </div>
+          <!-- pagination -->
+          <div class="swiper-pagination mt-6"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================
+       PRICING SECTION
+       ========================= -->
+  <section id="pricing" class="py-20 bg-gradient-to-b from-white to-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold" data-aos="fade-up">Pricing & Packages</h2>
+        <p class="text-gray-600 mt-2" data-aos="fade-up" data-aos-delay="80">Transparent pricing with flexible plans to match your needs.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Basic -->
+        <div class="p-6 bg-white rounded-card shadow text-center transform hover:-translate-y-2 transition" data-aos="fade-up">
+          <div class="text-sm font-semibold text-gray-500">Basic</div>
+          <div class="text-3xl font-extrabold text-yellow-500 mt-4">₹2,500<span class="text-base font-medium">/day</span></div>
+          <ul class="mt-6 space-y-3 text-left text-gray-600">
+            <li>• Compact & economy cars</li>
+            <li>• Basic insurance</li>
+            <li>• 24/7 support</li>
+          </ul>
+          <div class="mt-6">
+            <a href="#contact" class="bg-yellow-500 text-white px-6 py-3 rounded-lg font-semibold">Choose Basic</a>
+          </div>
+        </div>
+
+        <!-- Premium (highlight) -->
+        <div class="p-6 bg-white rounded-card shadow-lg border-2 border-yellow-200 relative overflow-visible" data-aos="fade-up" data-aos-delay="80">
+          <div class="absolute -top-6 right-6 bestseller rot-3">Most popular</div>
+          <div class="text-sm font-semibold text-gray-500">Premium</div>
+          <div class="text-3xl font-extrabold text-yellow-500 mt-4">₹6,000<span class="text-base font-medium">/day</span></div>
+          <ul class="mt-6 space-y-3 text-left text-gray-600">
+            <li>• Luxury sedans</li>
+            <li>• Insurance + roadside assistance</li>
+            <li>• Priority bookings</li>
+          </ul>
+          <div class="mt-6">
+            <a href="#contact" class="bg-yellow-500 text-white px-6 py-3 rounded-lg font-semibold">Choose Premium</a>
+          </div>
+        </div>
+
+        <!-- Business -->
+        <div class="p-6 bg-white rounded-card shadow text-center transform hover:-translate-y-2 transition" data-aos="fade-up" data-aos-delay="160">
+          <div class="text-sm font-semibold text-gray-500">Business</div>
+          <div class="text-3xl font-extrabold text-yellow-500 mt-4">₹10,000<span class="text-base font-medium">/day</span></div>
+          <ul class="mt-6 space-y-3 text-left text-gray-600">
+            <li>• Corporate packages</li>
+            <li>• Chauffeur included</li>
+            <li>• 24/7 dedicated account manager</li>
+          </ul>
+          <div class="mt-6">
+            <a href="#contact" class="bg-yellow-500 text-white px-6 py-3 rounded-lg font-semibold">Choose Business</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- pricing note -->
+      <div class="mt-10 text-center text-sm text-gray-500">
+        All prices listed are starting rates and subject to availability, taxes & fees. Contact us for custom quotes and corporate rates.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================
+       BLOG / NEWS (listing)
+       ========================= -->
+  <section id="blog" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold" data-aos="fade-up">Latest from Our Blog</h2>
+        <p class="text-gray-600 mt-2" data-aos="fade-up" data-aos-delay="80">Tips, guides and stories about travel, cars and corporate mobility.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Blog card -->
+        <article class="bg-white rounded-card shadow overflow-hidden" data-aos="fade-up">
+          <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="Blog post - How to choose a rental car" class="blog-thumb" />
+          <div class="p-5">
+            <div class="text-sm text-gray-500">August 2025 • Tips</div>
+            <h3 class="mt-2 font-bold text-lg">How to choose the perfect rental car for a business trip</h3>
+            <p class="mt-3 text-gray-600 text-sm">Quick guide on selecting a car, insurance pointers, and how to save on long-term rentals.</p>
+            <div class="mt-4">
+              <a href="#blog" class="text-yellow-500 font-semibold hover:underline">Read more →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Blog card -->
+        <article class="bg-white rounded-card shadow overflow-hidden" data-aos="fade-up" data-aos-delay="80">
+          <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" alt="Blog post - Airport transfers" class="blog-thumb" />
+          <div class="p-5">
+            <div class="text-sm text-gray-500">July 2025 • Service</div>
+            <h3 class="mt-2 font-bold text-lg">Why you should pre-book airport transfers</h3>
+            <p class="mt-3 text-gray-600 text-sm">Benefits of pre-booking, flight tracking, and choosing the right vehicle for your luggage needs.</p>
+            <div class="mt-4">
+              <a href="#blog" class="text-yellow-500 font-semibold hover:underline">Read more →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Blog card -->
+        <article class="bg-white rounded-card shadow overflow-hidden" data-aos="fade-up" data-aos-delay="160">
+          <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" alt="Blog post - Wedding cars" class="blog-thumb" />
+          <div class="p-5">
+            <div class="text-sm text-gray-500">June 2025 • Events</div>
+            <h3 class="mt-2 font-bold text-lg">Top 5 luxury cars for wedding photoshoots</h3>
+            <p class="mt-3 text-gray-600 text-sm">Make your day special — our top picks for style, presence and comfort.</p>
+            <div class="mt-4">
+              <a href="#blog" class="text-yellow-500 font-semibold hover:underline">Read more →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="#blog" class="inline-block bg-white border border-gray-200 px-6 py-3 rounded-lg shadow hover:shadow-lg">View all articles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       FAQ - Accordion
+       ========================= -->
+  <section id="faq" class="py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold" data-aos="fade-up">Frequently Asked Questions</h2>
+        <p class="text-gray-600 mt-2" data-aos="fade-up" data-aos-delay="80">Answers to commonly asked questions about our rentals and services.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div x-data="{ open: 1 }" class="space-y-4">
+          <div class="border rounded-lg p-4" data-aos="fade-up">
+            <button class="flex justify-between items-center w-full text-left" @click="open = (open === 1 ? null : 1)" aria-expanded="true">
+              <span class="font-medium">What documents do I need to rent a car?</span>
+              <svg x-bind:class="open === 1 ? 'transform rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+            </button>
+            <div x-show="open === 1" class="mt-3 text-gray-600">
+              You will need a valid driving license, government-issued photo ID (Aadhar or passport), and a credit/debit card for security deposit. International renters may need extra documents – contact us.
+            </div>
+          </div>
+
+          <div class="border rounded-lg p-4" data-aos="fade-up" data-aos-delay="80">
+            <button class="flex justify-between items-center w-full text-left" @click="open = (open === 2 ? null : 2)">
+              <span class="font-medium">Can I hire a car with a driver?</span>
+              <svg x-bind:class="open === 2 ? 'transform rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+            </button>
+            <div x-show="open === 2" class="mt-3 text-gray-600">
+              Yes. We provide professionally trained drivers for hourly, daily or long-term hires. Chauffeur services are available for Premium and Business plans or a la carte.
+            </div>
+          </div>
+
+          <div class="border rounded-lg p-4" data-aos="fade-up" data-aos-delay="160">
+            <button class="flex justify-between items-center w-full text-left" @click="open = (open === 3 ? null : 3)">
+              <span class="font-medium">Is fuel included?</span>
+              <svg x-bind:class="open === 3 ? 'transform rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+            </button>
+            <div x-show="open === 3" class="mt-3 text-gray-600">
+              Fuel is not included unless explicitly stated in the package. We offer both fuel-inclusive and fuel-excluded options. Ask our team while booking.
+            </div>
+          </div>
+        </div>
+
+        <div x-data="{ open: null }" class="space-y-4">
+          <div class="border rounded-lg p-4" data-aos="fade-up" data-aos-delay="220">
+            <button class="flex justify-between items-center w-full text-left" @click="open = (open === 4 ? null : 4)">
+              <span class="font-medium">Do you offer airport pickups?</span>
+              <svg x-bind:class="open === 4 ? 'transform rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+            </button>
+            <div x-show="open === 4" class="mt-3 text-gray-600">
+              Absolutely. We monitor arrival times, provide meet-and-greet service and handle luggage for a comfortable transfer.
+            </div>
+          </div>
+
+          <div class="border rounded-lg p-4" data-aos="fade-up" data-aos-delay="300">
+            <button class="flex justify-between items-center w-full text-left" @click="open = (open === 5 ? null : 5)">
+              <span class="font-medium">What about cancellations?</span>
+              <svg x-bind:class="open === 5 ? 'transform rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+            </button>
+            <div x-show="open === 5" class="mt-3 text-gray-600">
+              Cancellation policy varies by plan and season. Standard cancellations up to 24 hours prior are free; some peak dates may have different terms. Confirm during booking.
+            </div>
+          </div>
+
+          <div class="border rounded-lg p-4" data-aos="fade-up" data-aos-delay="380">
+            <button class="flex justify-between items-center w-full text-left" @click="open = (open === 6 ? null : 6)">
+              <span class="font-medium">Can I rent long-term?</span>
+              <svg x-bind:class="open === 6 ? 'transform rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+            </button>
+            <div x-show="open === 6" class="mt-3 text-gray-600">
+              Yes — we provide attractive long-term rental pricing for monthly or multi-month hires. Contact our sales team for corporate plans and longer hires.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       CONTACT SECTION with map & form
+       ========================= -->
+  <section id="contact" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <!-- Left: contact info + map -->
+        <div data-aos="fade-right">
+          <h2 class="text-3xl font-bold">Get in Touch</h2>
+          <p class="text-gray-600 mt-2">Questions, bookings or custom requests — reach out and we'll reply promptly.</p>
+
+          <div class="mt-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2v-7l-9 6.01L3 10v7a2 2 0 002 2z" />
+              </svg>
+              <div>
+                <div class="text-sm text-gray-500">Email</div>
+                <div class="font-medium">info@redescreation.in</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.684l1.07 3.213a1 1 0 01-.217.96L8.2 13.6a5 5 0 003.2 3.2l4.77 1.92a1 1 0 01.96-.217L20.316 19A1 1 0 0121 20.28V23a2 2 0 01-2 2h-1C9.5 25 3 18.5 3 9V5z" />
+              </svg>
+              <div>
+                <div class="text-sm text-gray-500">Phone</div>
+                <div class="font-medium">+91 96766 59153</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 7 7 13 7 13s7-6 7-13c0-3.87-3.13-7-7-7z"/>
+              </svg>
+              <div>
+                <div class="text-sm text-gray-500">Address</div>
+                <div class="font-medium">Bengaluru, Karnataka, India</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 map-responsive rounded-lg overflow-hidden shadow" aria-hidden="false" data-aos="fade-up" data-aos-delay="120">
+            <!-- Map embed (Bengaluru) -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.805327768707!2d77.56519841540953!3d12.971598490793868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae17c7f91edcbb%3A0x7f0a372b20b5faba!2sBengaluru%2C%20Karnataka%2C%20India!5e0!3m2!1sen!2sin!4v1695824179117!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <!-- Right: contact form -->
+        <div data-aos="fade-left">
+          <div class="bg-white rounded-card shadow p-6">
+            <h3 class="text-xl font-bold">Request a Quote</h3>
+            <p class="text-gray-600 mt-2 text-sm">Tell us your dates and requirements — we'll send a quote right away.</p>
+
+            <form id="contact-form" class="mt-6 space-y-4" aria-label="Contact form">
+              <div>
+                <label for="name" class="sr-only">Your name</label>
+                <input id="name" name="name" type="text" required placeholder="Your name" class="w-full border rounded-lg p-3 focus:ring-yellow-200" />
+              </div>
+
+              <div>
+                <label for="email" class="sr-only">Email address</label>
+                <input id="email" name="email" type="email" required placeholder="Email address" class="w-full border rounded-lg p-3 focus:ring-yellow-200" />
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label for="phone" class="sr-only">Phone number</label>
+                  <input id="phone" name="phone" type="tel" placeholder="Phone number" class="w-full border rounded-lg p-3 focus:ring-yellow-200" />
+                </div>
+                <div>
+                  <label for="dates" class="sr-only">Pickup dates</label>
+                  <input id="dates" name="dates" type="text" placeholder="Pickup — Return (eg. 01 Aug - 03 Aug)" class="w-full border rounded-lg p-3 focus:ring-yellow-200" />
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="sr-only">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="Tell us about your trip & requirements" class="w-full border rounded-lg p-3 focus:ring-yellow-200"></textarea>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button type="submit" class="bg-yellow-500 px-5 py-3 rounded-lg text-white font-semibold hover:bg-yellow-600">Send Request</button>
+                <div id="form-msg" class="text-sm text-green-600 hidden">Thanks — we'll get back shortly!</div>
+              </div>
+            </form>
+
+            <div class="mt-6 text-sm text-gray-500">
+              By submitting this form you agree to our <a href="#" class="text-yellow-500 hover:underline">privacy policy</a>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       CALL TO ACTION (mid page)
+       ========================= -->
+  <section class="py-16 bg-yellow-500 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+      <h3 class="text-2xl md:text-3xl font-bold" data-aos="zoom-in">Ready to reserve your car?</h3>
+      <p class="mt-2 text-white/90">Contact our reservation desk or book online for instant confirmation.</p>
+      <div class="mt-6 flex justify-center gap-4">
+        <a href="#contact" class="bg-white text-yellow-600 px-6 py-3 rounded-lg font-semibold">Request a Quote</a>
+        <a href="#fleet" class="border border-white/40 px-6 py-3 rounded-lg hover:bg-white/10">View Fleet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       SMALL TEAM / ABOUT US block
+       ========================= -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div data-aos="fade-right">
+          <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" alt="Redes team" class="w-full rounded-card shadow object-cover h-72" />
+        </div>
+
+        <div data-aos="fade-left">
+          <h2 class="text-3xl font-bold">About Redes Car Rental</h2>
+          <p class="mt-3 text-gray-600">Redes Car Rental is a Bengaluru-based premium car rental provider dedicated to delivering comfortable, safe and stylish rides. With a wide range of vehicles and a customer-first approach, we ensure every trip is memorable.</p>
+
+          <div class="mt-6 space-y-4 text-gray-700">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">✓</div>
+              <div>
+                <div class="font-semibold">Well maintained fleet</div>
+                <div class="text-sm text-gray-600">All vehicles serviced regularly and sanitized between rentals.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">✓</div>
+              <div>
+                <div class="font-semibold">Transparent pricing</div>
+                <div class="text-sm text-gray-600">No hidden charges — clear breakdowns and customizable packages.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <a href="#contact" class="bg-yellow-500 text-white px-5 py-3 rounded-lg font-semibold hover:bg-yellow-600">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 px-4">
+      <div>
+        <h3 class="text-white font-semibold mb-4">About Us</h3>
+        <p>Your trusted car rental service in Bengaluru, offering affordable and luxury rides.</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="about.html" class="hover:text-white">About</a></li>
+          <li><a href="fleet.html" class="hover:text-white">Fleet</a></li>
+          <li><a href="pricing.html" class="hover:text-white">Pricing</a></li>
+          <li><a href="blog.html" class="hover:text-white">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Contact</h3>
+        <p><i class="fa-solid fa-location-dot"></i> Bengaluru, India</p>
+        <p><i class="fa-solid fa-phone"></i> +91 96766 59153</p>
+        <p><i class="fa-solid fa-envelope"></i> info@redescreation.in</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Follow Us</h3>
+        <div class="flex space-x-4">
+          <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-white"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-8 text-gray-500">&copy; 2025 Redes Car Rental. All rights reserved.</div>
+  </footer>
+
+  <!-- =========================
+       Scripts: AOS init, Swiper init, form handler and small animations
+       ========================= -->
+  <script>
+    // Initialize AOS (Animate On Scroll)
+    document.addEventListener('DOMContentLoaded', function () {
+      if (AOS) {
+        AOS.init({
+          duration: 700,
+          once: true,
+          easing: 'ease-out-cubic'
+        });
+      }
+    });
+
+    // Initialize Swiper for testimonials
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof Swiper !== 'undefined') {
+        const swiper = new Swiper('.mySwiperTestimonial', {
+          slidesPerView: 1,
+          spaceBetween: 20,
+          loop: true,
+          autoplay: {
+            delay: 4500,
+            disableOnInteraction: false,
+          },
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+          },
+          breakpoints: {
+            768: {
+              slidesPerView: 2
+            },
+            1024: {
+              slidesPerView: 3
+            }
+          }
+        });
+      }
+    });
+
+    // Basic contact form submission (client-side demonstration)
+    (function () {
+      const form = document.getElementById('contact-form');
+      const msg = document.getElementById('form-msg');
+
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // simulate sending
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        // gather data
+        const data = {
+          name: form.name.value || '',
+          email: form.email.value || '',
+          phone: form.phone.value || '',
+          dates: form.dates.value || '',
+          message: form.message.value || '',
+        };
+
+        // simple validation
+        if (!data.name || !data.email) {
+          alert('Please fill in name and email.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Request';
+          return;
+        }
+
+        // fake delay to mimic network
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Request';
+          form.reset();
+          msg.classList.remove('hidden');
+          setTimeout(function () {
+            msg.classList.add('hidden');
+          }, 6000);
+        }, 1200);
+      });
+    })();
+
+    // Small smooth scrolling for anchor links
+    (function () {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (href === '#' || href === '') return;
+          const el = document.querySelector(href);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+
+    // Accessibility: close open mobile menu with escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[x-data]').forEach(el => {
+          // try to close Alpine open states if present - best-effort
+          const component = el.__x;
+          if (component && component.get) {
+            try {
+              component.set('open', false);
+            } catch (err) {
+              // ignore
+            }
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

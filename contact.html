@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redes Car Rental | Contact Us</title>
+  <meta name="description" content="Get in touch with Redes Car Rental - We're here to help you with bookings, support, and travel guidance.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- AlpineJS for simple interactivity (menu, accordions) -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .accordion-content { display: none; }
+    .accordion-active .accordion-content { display: block; }
+    .carousel-item { display: none; }
+    .carousel-item.active { display: block; }
+    input, textarea { outline: none; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- =========================
+       Topbar + Header (sticky)
+       ========================= -->
+  <header class="fixed inset-x-0 top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+          <a href="index.html" class="flex items-center gap-3" aria-label="Redes Car Rental Home">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 to-yellow-300 flex items-center justify-center shadow">
+              <span class="text-white font-extrabold tracking-tight">R</span>
+            </div>
+            <div class="hidden sm:block">
+              <div class="text-lg font-bold text-gray-900">Redes Car Rental</div>
+              <div class="text-xs text-gray-500">Bengaluru • Premium Rentals</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-6" role="navigation" aria-label="Primary Navigation">
+          <a href="index.html" class="text-sm font-medium hover:text-yellow-500 transition">Home</a>
+          <a href="about.html" class="text-sm font-medium hover:text-yellow-500 transition">About</a>
+          <a href="fleet.html" class="text-sm font-medium hover:text-yellow-500 transition">Cars</a>
+          <a href="pricing.html" class="text-sm font-medium hover:text-yellow-500 transition">Pricing</a>
+          <a href="blog.html" class="text-sm font-medium hover:text-yellow-500 transition">Blog</a>
+          <a href="contact.html" class="text-sm font-medium hover:text-yellow-500 transition">Contact</a>
+        </nav>
+
+        <!-- Right utilities -->
+        <div class="flex items-center gap-4">
+          <div class="hidden md:flex items-center gap-3 border-l pl-4">
+            <div class="text-sm text-gray-600">Need help?</div>
+            <div class="text-sm font-bold">+91 96766 59153</div>
+          </div>
+
+          <!-- CTA -->
+          <div class="hidden md:block">
+            <a href="contact.html" class="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg font-semibold shadow">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" />
+              </svg>
+              Book Now
+            </a>
+          </div>
+
+          <!-- Mobile menu toggle -->
+          <div x-data="{ open: false }" class="md:hidden">
+            <button @click="open = !open" aria-expanded="false" aria-controls="mobile-menu" class="p-2 inline-flex items-center justify-center text-gray-700 hover:text-yellow-500 focus:outline-none" :aria-expanded="open">
+              <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+              <svg x-show="open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+
+            <!-- Mobile menu panel -->
+            <div x-show="open" x-transition class="absolute right-4 top-20 w-64 bg-white rounded-lg shadow-lg p-4 ring-1 ring-black/5" id="mobile-menu" @click.away="open=false" style="display:none;">
+              <nav class="flex flex-col space-y-3" aria-label="Mobile Navigation">
+                <a href="index.html" class="px-3 py-2 rounded hover:bg-gray-50">Home</a>
+                <a href="about.html" class="px-3 py-2 rounded hover:bg-gray-50">About</a>
+                <a href="fleet.html" class="px-3 py-2 rounded hover:bg-gray-50">Cars</a>
+                <a href="pricing.html" class="px-3 py-2 rounded hover:bg-gray-50">Pricing</a>
+                <a href="blog.html" class="px-3 py-2 rounded hover:bg-gray-50">Blog</a>
+                <a href="contact.html" class="px-3 py-2 rounded hover:bg-gray-50">Contact</a>
+              </nav>
+              <div class="mt-4 pt-4 border-t">
+                <div class="text-sm font-semibold mb-2">Follow us</div>
+                <div class="flex gap-3">
+                  <a href="#" class="text-gray-600 hover:text-yellow-500"><i class="fa-brands fa-facebook-f"></i></a>
+                  <a href="#" class="text-gray-600 hover:text-yellow-500"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#" class="text-gray-600 hover:text-yellow-500"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative bg-gray-900 text-white h-96 flex items-center justify-center mt-16">
+    <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80"
+         alt="Contact hero" class="absolute inset-0 w-full h-full object-cover opacity-50">
+    <div class="relative z-10 text-center" data-aos="fade-up">
+      <h1 class="text-5xl font-bold">Contact Us</h1>
+      <p class="mt-4 text-lg">We’d love to hear from you. Get in touch today!</p>
+    </div>
+  </section>
+
+  <!-- CONTACT INFO + FORM -->
+  <section class="max-w-7xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-12">
+    <!-- Info -->
+    <div data-aos="fade-right">
+      <h2 class="text-3xl font-bold mb-6">Get in Touch</h2>
+      <p class="mb-6 text-gray-600">Whether you’re booking your next rental or have questions, our team is ready to assist you.</p>
+      <ul class="space-y-4">
+        <li class="flex items-start space-x-4">
+          <span class="text-blue-600 text-2xl">📍</span>
+          <p>Bengaluru, India</p>
+        </li>
+        <li class="flex items-start space-x-4">
+          <span class="text-blue-600 text-2xl">📞</span>
+          <p>+91 96766 59153</p>
+        </li>
+        <li class="flex items-start space-x-4">
+          <span class="text-blue-600 text-2xl">✉️</span>
+          <p>info@redescreation.in</p>
+        </li>
+      </ul>
+    </div>
+    <!-- Form -->
+    <div class="bg-white shadow-lg rounded-lg p-8" data-aos="fade-left">
+      <h3 class="text-2xl font-bold mb-6">Send Us a Message</h3>
+      <form id="contactForm" class="space-y-4">
+        <input type="text" placeholder="Full Name" class="w-full border rounded px-3 py-2">
+        <input type="email" placeholder="Email Address" class="w-full border rounded px-3 py-2">
+        <input type="text" placeholder="Subject" class="w-full border rounded px-3 py-2">
+        <textarea rows="5" placeholder="Your Message" class="w-full border rounded px-3 py-2"></textarea>
+        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Send Message</button>
+      </form>
+      <p id="formMsg" class="mt-4 text-green-600 hidden">✅ Message sent successfully!</p>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="w-full h-96" data-aos="zoom-in">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.118352765902!2d77.5945629143039!3d12.9715987908568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670ccf1d123%3A0x7f6d9f81c2f8dfd7!2sBengaluru!5e0!3m2!1sen!2sin!4v1611740617165!5m2!1sen!2sin"
+            class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <!-- TEAM SECTION -->
+  <section class="max-w-7xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">Meet Our Team</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Team member 1 -->
+      <div class="bg-white shadow rounded-lg p-6 text-center" data-aos="flip-left">
+        <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=500&q=80"
+             alt="Team member" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+        <h3 class="font-semibold text-lg">Rahul Sharma</h3>
+        <p class="text-gray-600">Customer Support</p>
+      </div>
+      <!-- Team member 2 -->
+      <div class="bg-white shadow rounded-lg p-6 text-center" data-aos="flip-left" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=crop&w=500&q=80"
+             alt="Team member" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+        <h3 class="font-semibold text-lg">Sneha Patel</h3>
+        <p class="text-gray-600">Operations Manager</p>
+      </div>
+      <!-- Team member 3 -->
+      <div class="bg-white shadow rounded-lg p-6 text-center" data-aos="flip-left" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=500&q=80"
+             alt="Team member" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+        <h3 class="font-semibold text-lg">Arjun Rao</h3>
+        <p class="text-gray-600">Fleet Manager</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-7xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+    <div class="space-y-4">
+      <div class="accordion bg-white shadow rounded-lg p-4" data-aos="fade-up">
+        <button class="accordion-btn w-full text-left font-semibold">Do you offer pickup & drop?</button>
+        <div class="accordion-content mt-2 text-gray-600">Yes, we provide pickup and drop services in Bengaluru.</div>
+      </div>
+      <div class="accordion bg-white shadow rounded-lg p-4" data-aos="fade-up" data-aos-delay="100">
+        <button class="accordion-btn w-full text-left font-semibold">What’s your cancellation policy?</button>
+        <div class="accordion-content mt-2 text-gray-600">Cancellations are free up to 24 hours before pickup.</div>
+      </div>
+      <div class="accordion bg-white shadow rounded-lg p-4" data-aos="fade-up" data-aos-delay="200">
+        <button class="accordion-btn w-full text-left font-semibold">Do you rent cars for weddings?</button>
+        <div class="accordion-content mt-2 text-gray-600">Yes, we have luxury cars available for special occasions.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="bg-blue-600 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-8">Happy Customers</h2>
+      <div class="carousel-item active">
+        <p class="text-xl italic">“Excellent service! Booking was easy and car was spotless.”</p>
+        <p class="mt-4 font-semibold">– Priya, Bengaluru</p>
+      </div>
+      <div class="carousel-item">
+        <p class="text-xl italic">“Best rental service I’ve used. Highly recommend.”</p>
+        <p class="mt-4 font-semibold">– Kiran, Bengaluru</p>
+      </div>
+      <div class="flex justify-center mt-6 space-x-4">
+        <button id="prev" class="bg-white text-blue-600 px-3 py-1 rounded">Prev</button>
+        <button id="next" class="bg-white text-blue-600 px-3 py-1 rounded">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 px-4">
+      <div>
+        <h3 class="text-white font-semibold mb-4">About Us</h3>
+        <p>Your trusted car rental service in Bengaluru, offering affordable and luxury rides.</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="about.html" class="hover:text-white">About</a></li>
+          <li><a href="fleet.html" class="hover:text-white">Fleet</a></li>
+          <li><a href="pricing.html" class="hover:text-white">Pricing</a></li>
+          <li><a href="blog.html" class="hover:text-white">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Contact</h3>
+        <p><i class="fa-solid fa-location-dot"></i> Bengaluru, India</p>
+        <p><i class="fa-solid fa-phone"></i> +91 96766 59153</p>
+        <p><i class="fa-solid fa-envelope"></i> info@redescreation.in</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Follow Us</h3>
+        <div class="flex space-x-4">
+          <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-white"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-8 text-gray-500">&copy; 2025 Redes Car Rental. All rights reserved.</div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, duration: 800 });
+    // Accessibility: close open mobile menu with escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[x-data]').forEach(el => {
+          // try to close Alpine open states if present - best-effort
+          const component = el.__x;
+          if (component && component.get) {
+            try {
+              component.set('open', false);
+            } catch (err) {
+              // ignore
+            }
+          }
+        });
+      }
+    });
+
+    // Contact form handler
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('formMsg').classList.remove('hidden');
+    });
+    // Accordion
+    document.querySelectorAll('.accordion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const acc = btn.parentElement;
+        acc.classList.toggle('accordion-active');
+      });
+    });
+    // Testimonials carousel
+    const items = document.querySelectorAll('.carousel-item');
+    let current = 0;
+    function showItem(index) {
+      items.forEach((item, i) => {
+        item.classList.remove('active');
+        if (i === index) item.classList.add('active');
+      });
+    }
+    document.getElementById('next').addEventListener('click', () => {
+      current = (current + 1) % items.length;
+      showItem(current);
+    });
+    document.getElementById('prev').addEventListener('click', () => {
+      current = (current - 1 + items.length) % items.length;
+      showItem(current);
+    });
+    setInterval(() => {
+      current = (current + 1) % items.length;
+      showItem(current);
+    }, 6000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Redes Car Rental in Bengaluru - Luxury and affordable car rentals with drivers, airport transfers, and premium services.">
+  <meta name="keywords" content="Car Rental, Bengaluru, Redes Car Rental, Luxury Cars, Airport Transfers">
+  <meta name="author" content="Redes Car Rental">
+  <title>About Us | Redes Car Rental</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- AlpineJS for simple interactivity (menu, accordions) -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* Custom Animations */
+    .fade-in {
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-up {
+      animation: slideUp 1.5s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .zoom-in {
+      animation: zoomIn 1.5s ease-in-out;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .counter {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+
+  <!-- =========================
+       Topbar + Header (sticky)
+       ========================= -->
+  <header class="fixed inset-x-0 top-0 z-50 bg-white/80 backdrop-blur-sm shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+          <a href="index.html" class="flex items-center gap-3" aria-label="Redes Car Rental Home">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 to-yellow-300 flex items-center justify-center shadow">
+              <span class="text-white font-extrabold tracking-tight">R</span>
+            </div>
+            <div class="hidden sm:block">
+              <div class="text-lg font-bold text-gray-900">Redes Car Rental</div>
+              <div class="text-xs text-gray-500">Bengaluru • Premium Rentals</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-6" role="navigation" aria-label="Primary Navigation">
+          <a href="index.html" class="text-sm font-medium hover:text-yellow-500 transition">Home</a>
+          <a href="about.html" class="text-sm font-medium hover:text-yellow-500 transition">About</a>
+          <a href="fleet.html" class="text-sm font-medium hover:text-yellow-500 transition">Cars</a>
+          <a href="pricing.html" class="text-sm font-medium hover:text-yellow-500 transition">Pricing</a>
+          <a href="blog.html" class="text-sm font-medium hover:text-yellow-500 transition">Blog</a>
+          <a href="contact.html" class="text-sm font-medium hover:text-yellow-500 transition">Contact</a>
+        </nav>
+
+        <!-- Right utilities -->
+        <div class="flex items-center gap-4">
+          <div class="hidden md:flex items-center gap-3 border-l pl-4">
+            <div class="text-sm text-gray-600">Need help?</div>
+            <div class="text-sm font-bold">+91 96766 59153</div>
+          </div>
+
+          <!-- CTA -->
+          <div class="hidden md:block">
+            <a href="contact.html" class="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg font-semibold shadow">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" />
+              </svg>
+              Book Now
+            </a>
+          </div>
+
+          <!-- Mobile menu toggle -->
+          <div x-data="{ open: false }" class="md:hidden">
+            <button @click="open = !open" aria-expanded="false" aria-controls="mobile-menu" class="p-2 inline-flex items-center justify-center text-gray-700 hover:text-yellow-500 focus:outline-none" :aria-expanded="open">
+              <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+              <svg x-show="open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+
+            <!-- Mobile menu panel -->
+            <div x-show="open" x-transition class="absolute right-4 top-20 w-64 bg-white rounded-lg shadow-lg p-4 ring-1 ring-black/5" id="mobile-menu" @click.away="open=false" style="display:none;">
+              <nav class="flex flex-col space-y-3" aria-label="Mobile Navigation">
+                <a href="index.html" class="px-3 py-2 rounded hover:bg-gray-50">Home</a>
+                <a href="about.html" class="px-3 py-2 rounded hover:bg-gray-50">About</a>
+                <a href="fleet.html" class="px-3 py-2 rounded hover:bg-gray-50">Cars</a>
+                <a href="pricing.html" class="px-3 py-2 rounded hover:bg-gray-50">Pricing</a>
+                <a href="blog.html" class="px-3 py-2 rounded hover:bg-gray-50">Blog</a>
+                <a href="contact.html" class="px-3 py-2 rounded hover:bg-gray-50">Contact</a>
+              </nav>
+              <div class="mt-4 pt-4 border-t">
+                <div class="text-sm font-semibold mb-2">Follow us</div>
+                <div class="flex gap-3">
+                  <a href="#" class="text-gray-600 hover:text-yellow-500"><i class="fa-brands fa-facebook-f"></i></a>
+                  <a href="#" class="text-gray-600 hover:text-yellow-500"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#" class="text-gray-600 hover:text-yellow-500"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="relative h-screen flex items-center justify-center bg-cover bg-center" 
+    style="background-image: url('https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');">
+    <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+    <div class="relative text-center text-white px-6 fade-in">
+      <h1 class="text-5xl md:text-7xl font-extrabold">About <span class="text-yellow-500">Redes Car Rental</span></h1>
+      <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl">Your trusted partner for luxury and affordable car rentals in Bengaluru. Experience comfort, style, and reliability.</p>
+      <a href="contact.html" class="mt-6 inline-block bg-yellow-500 text-black px-8 py-3 rounded-full font-semibold hover:bg-yellow-600 transition">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT STORY ================= -->
+  <section class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+    <div data-aos="fade-right">
+      <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" 
+           alt="Car Rental" class="rounded-2xl shadow-lg">
+    </div>
+    <div data-aos="fade-left">
+      <h2 class="text-4xl font-bold mb-4">Our Story</h2>
+      <p class="mb-4">Founded in Bengaluru, Redes Car Rental was established with the mission to redefine the car rental experience. From offering premium luxury vehicles to affordable options, we ensure that every customer drives away with satisfaction.</p>
+      <p class="mb-4">With a passion for cars and customer service, we have become one of the most reliable car rental services in the region.</p>
+      <a href="services.html" class="bg-yellow-500 px-6 py-3 rounded-lg text-black font-semibold hover:bg-yellow-600 transition">Explore Services</a>
+    </div>
+  </section>
+
+  <!-- ================= MISSION & VISION ================= -->
+  <section class="bg-gray-100 py-20">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+      <div data-aos="zoom-in" class="p-8 bg-white shadow-lg rounded-xl">
+        <h3 class="text-3xl font-bold mb-3">Our Mission</h3>
+        <p>To provide world-class car rental solutions in Bengaluru that combine luxury, comfort, and affordability. We aim to make every journey memorable, whether it’s corporate, leisure, or travel.</p>
+      </div>
+      <div data-aos="zoom-in" class="p-8 bg-white shadow-lg rounded-xl">
+        <h3 class="text-3xl font-bold mb-3">Our Vision</h3>
+        <p>To become the most trusted and preferred car rental brand in India by consistently exceeding customer expectations with premium service and top-quality vehicles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE US ================= -->
+  <section class="max-w-6xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-4xl font-bold mb-12">Why Choose <span class="text-yellow-500">Us?</span></h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-8 bg-white shadow-xl rounded-xl" data-aos="fade-up">
+        <img src="https://img.icons8.com/ios-filled/64/null/customer-support.png" alt="Service Icon" class="mx-auto mb-4">
+        <h4 class="text-2xl font-semibold mb-2">Wide Fleet</h4>
+        <p>A diverse selection of vehicles from budget-friendly to luxury models.</p>
+      </div>
+      <div class="p-8 bg-white shadow-xl rounded-xl" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://img.icons8.com/ios-filled/64/null/customer-support.png" alt="Support Icon" class="mx-auto mb-4">
+        <h4 class="text-2xl font-semibold mb-2">24/7 Support</h4>
+        <p>Round-the-clock assistance to ensure your rental experience is smooth.</p>
+      </div>
+      <div class="p-8 bg-white shadow-xl rounded-xl" data-aos="fade-up" data-aos-delay="400">
+        <img src="https://img.icons8.com/ios-filled/64/null/discount--v1.png" alt="Discount Icon" class="mx-auto mb-4">
+        <h4 class="text-2xl font-semibold mb-2">Affordable Pricing</h4>
+        <p>Competitive pricing without compromising on quality and service.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM ================= -->
+  <section class="bg-gray-100 py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Meet Our <span class="text-yellow-500">Team</span></h2>
+      <div class="grid md:grid-cols-3 gap-12">
+        <!-- Team Member -->
+        <div class="text-center bg-white p-6 rounded-xl shadow-lg" data-aos="fade-up">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="CEO" class="w-32 h-32 rounded-full mx-auto mb-4">
+          <h4 class="text-xl font-semibold">Rahul Mehta</h4>
+          <p class="text-yellow-500">Founder & CEO</p>
+        </div>
+        <div class="text-center bg-white p-6 rounded-xl shadow-lg" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Manager" class="w-32 h-32 rounded-full mx-auto mb-4">
+          <h4 class="text-xl font-semibold">Sneha Kapoor</h4>
+          <p class="text-yellow-500">Operations Manager</p>
+        </div>
+        <div class="text-center bg-white p-6 rounded-xl shadow-lg" data-aos="fade-up" data-aos-delay="400">
+          <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Support" class="w-32 h-32 rounded-full mx-auto mb-4">
+          <h4 class="text-xl font-semibold">Arjun Sharma</h4>
+          <p class="text-yellow-500">Customer Support Head</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="max-w-6xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-4xl font-bold mb-12">What Our Clients <span class="text-yellow-500">Say</span></h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-white p-8 rounded-xl shadow-lg" data-aos="fade-right">
+        <p class="italic">“Redes Car Rental made my trip stress-free. The car was spotless, and the service was top-notch!”</p>
+        <h4 class="mt-4 font-semibold">Priya Nair</h4>
+      </div>
+      <div class="bg-white p-8 rounded-xl shadow-lg" data-aos="fade-left">
+        <p class="italic">“Excellent service with great pricing. I will definitely book again for my next business trip.”</p>
+        <h4 class="mt-4 font-semibold">Vikram Singh</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="relative bg-yellow-500 py-20 text-center">
+    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-black">Ready to Rent Your Dream Car?</h2>
+    <a href="contact.html" class="bg-black text-yellow-500 px-8 py-3 rounded-full font-semibold hover:bg-gray-900 transition">Get In Touch</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 px-4">
+      <div>
+        <h3 class="text-white font-semibold mb-4">About Us</h3>
+        <p>Your trusted car rental service in Bengaluru, offering affordable and luxury rides.</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="about.html" class="hover:text-white">About</a></li>
+          <li><a href="fleet.html" class="hover:text-white">Fleet</a></li>
+          <li><a href="pricing.html" class="hover:text-white">Pricing</a></li>
+          <li><a href="blog.html" class="hover:text-white">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Contact</h3>
+        <p><i class="fa-solid fa-location-dot"></i> Bengaluru, India</p>
+        <p><i class="fa-solid fa-phone"></i> +91 96766 59153</p>
+        <p><i class="fa-solid fa-envelope"></i> info@redescreation.in</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Follow Us</h3>
+        <div class="flex space-x-4">
+          <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-white"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-8 text-gray-500">&copy; 2025 Redes Car Rental. All rights reserved.</div>
+  </footer>
+
+  <!-- ================= JS ================= -->
+  <script>
+    // Accessibility: close open mobile menu with escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[x-data]').forEach(el => {
+          // try to close Alpine open states if present - best-effort
+          const component = el.__x;
+          if (component && component.get) {
+            try {
+              component.set('open', false);
+            } catch (err) {
+              // ignore
+            }
+          }
+        });
+      }
+    });
+
+    // Counter Animation Example (if used in stats)
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      let target = +counter.getAttribute('data-target');
+      let count = 0;
+      let speed = target / 200;
+      const updateCounter = () => {
+        if (count < target) {
+          count += speed;
+          counter.innerText = Math.ceil(count);
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCounter();
+    });
+
+    // AOS Init
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+</body>
+</html>
